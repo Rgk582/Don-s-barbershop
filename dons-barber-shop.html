@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Don's Barber Shop — Lake Zurich, IL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0d0d0d;
+      --red:     #b81c1c;
+      --red-dim: #8a1414;
+      --cream:   #f5ede0;
+      --cream2:  #ede0cc;
+      --tan:     #c9a87c;
+      --white:   #faf7f3;
+      --mid:     #2a2a2a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.35;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 68px;
+      background: rgba(13,13,13,0.94);
+      border-bottom: 1px solid rgba(184,28,28,0.3);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+
+    .nav-cta {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream) !important;
+      background: var(--red);
+      padding: 0.55rem 1.3rem;
+      border: none;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--red-dim) !important; color: var(--cream) !important; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    /* diagonal stripe background */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -55deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.012) 60px,
+          rgba(255,255,255,0.012) 61px
+        );
+    }
+
+    /* large faint barber pole behind text */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 120%;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(184,28,28,0.06) 0px,
+        rgba(184,28,28,0.06) 30px,
+        transparent 30px,
+        transparent 60px
+      );
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.4rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--red);
+      opacity: 0.6;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      position: relative;
+      margin-bottom: 0.3em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .hero-subtitle {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--tan);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--red);
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      border: 2px solid var(--red);
+      transition: all 0.22s;
+    }
+    .btn-primary:hover { background: var(--red-dim); border-color: var(--red-dim); }
+
+    .btn-outline {
+      display: inline-block;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 400;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: transparent;
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      border: 2px solid rgba(245,237,224,0.35);
+      transition: all 0.22s;
+    }
+    .btn-outline:hover { border-color: var(--cream); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-scroll span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.35);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin: 0 auto 3rem;
+      max-width: 300px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(184,28,28,0.4);
+    }
+    .divider-icon {
+      font-size: 1rem;
+      color: var(--red);
+      opacity: 0.7;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { position: relative; }
+
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--mid);
+      padding: 7rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--black);
+      border: 1px solid rgba(184,28,28,0.25);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Decorative barber pole inside the frame */
+    .pole-graphic {
+      width: 80px;
+      height: 200px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pole-body {
+      width: 50px;
+      height: 180px;
+      border-radius: 25px;
+      background: var(--cream2);
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset -6px 0 12px rgba(0,0,0,0.3), 4px 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .pole-stripe {
+      position: absolute;
+      top: -100%;
+      left: -30%;
+      width: 160%;
+      height: 300%;
+      background: repeating-linear-gradient(
+        0deg,
+        var(--cream2) 0px,
+        var(--cream2) 14px,
+        var(--red) 14px,
+        var(--red) 28px,
+        #1a3a7a 28px,
+        #1a3a7a 42px
+      );
+      animation: poleRotate 4s linear infinite;
+    }
+
+    @keyframes poleRotate {
+      from { transform: translateY(0); }
+      to { transform: translateY(42px); }
+    }
+
+    .pole-cap {
+      width: 58px;
+      height: 14px;
+      background: var(--tan);
+      border-radius: 3px;
+      position: absolute;
+    }
+    .pole-cap.top { top: -7px; }
+    .pole-cap.bottom { bottom: -7px; }
+
+    /* badge overlaid on frame */
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 110px;
+      height: 110px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.8rem;
+      border: 3px solid var(--black);
+    }
+    .about-badge .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; line-height: 1; color: var(--cream); }
+    .about-badge .small { font-family: 'Oswald', sans-serif; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,237,224,0.8); margin-top: 0.2rem; }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: rgba(245,237,224,0.8);
+      margin-bottom: 1.4rem;
+    }
+
+    .about-text p strong { color: var(--cream); font-weight: 700; }
+
+    .staff-list {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .staff-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--tan);
+      border: 1px solid rgba(201,168,124,0.35);
+      padding: 0.45rem 1rem;
+    }
+
+    /* ─── SERVICES ─── */
+    #services {
+      background: var(--black);
+      padding: 7rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .services-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5px;
+      background: rgba(184,28,28,0.15);
+      border: 1px solid rgba(184,28,28,0.2);
+    }
+
+    .service-card {
+      background: var(--black);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: background 0.22s;
+      overflow: hidden;
+    }
+    .service-card:hover { background: #141414; }
+    .service-card:hover .service-icon { color: var(--red); }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 2rem; right: 2rem;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      color: rgba(245,237,224,0.3);
+      transition: color 0.22s;
+      line-height: 1;
+    }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-desc {
+      font-size: 0.87rem;
+      line-height: 1.7;
+      color: rgba(245,237,224,0.55);
+    }
+
+    .service-price {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tan);
+    }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      background: var(--mid);
+      padding: 7rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .reviews-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .reviews-header { text-align: center; margin-bottom: 4rem; }
+
+    .stars {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+      color: var(--tan);
+    }
+
+    .rating-line {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.45);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      background: rgba(184,28,28,0.12);
+      border: 1px solid rgba(184,28,28,0.15);
+    }
+
+    .review-card {
+      background: var(--mid);
+      padding: 2.2rem;
+      position: relative;
+    }
+
+    .review-quote {
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--red);
+      opacity: 0.35;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.8rem;
+    }
+
+    .review-text {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: rgba(245,237,224,0.75);
+      font-style: italic;
+      margin-bottom: 1.4rem;
+    }
+
+    .review-author {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tan);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      color: var(--tan);
+      font-size: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ─── HOURS / CONTACT ─── */
+    #contact {
+      background: var(--black);
+      padding: 7rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+
+    .hours-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hours-table td {
+      padding: 0.85rem 0;
+      font-size: 0.92rem;
+      color: rgba(245,237,224,0.7);
+    }
+
+    .hours-table td:first-child {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--cream);
+      width: 55%;
+    }
+
+    .hours-table .closed { color: rgba(245,237,224,0.3); }
+    .hours-table .closed td:first-child { color: rgba(245,237,224,0.3); }
+
+    .today-row td { color: var(--tan) !important; }
+
+    .contact-info { margin-top: 1.5rem; }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(184,28,28,0.15);
+      border: 1px solid rgba(184,28,28,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      color: var(--red);
+    }
+
+    .contact-detail { flex: 1; }
+    .contact-detail .label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.4);
+      margin-bottom: 0.25rem;
+    }
+    .contact-detail .value {
+      font-size: 0.95rem;
+      color: var(--cream);
+    }
+    .contact-detail a {
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-detail a:hover { color: var(--tan); }
+
+    .cash-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      padding: 0.7rem 1.2rem;
+      border: 1px solid rgba(201,168,124,0.25);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tan);
+    }
+
+    .map-embed {
+      margin-top: 3rem;
+      width: 100%;
+      height: 200px;
+      background: #1a1a1a;
+      border: 1px solid rgba(184,28,28,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(1) invert(0.85) contrast(0.85);
+      opacity: 0.8;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(184,28,28,0.25);
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--cream);
+    }
+    .footer-logo span { color: var(--red); }
+
+    .footer-copy {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.25);
+    }
+
+    .footer-address {
+      font-size: 0.82rem;
+      color: rgba(245,237,224,0.35);
+      font-style: italic;
+      text-align: right;
+    }
+
+    /* ─── MOBILE NAV DROPDOWN ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0; right: 0;
+      background: rgba(13,13,13,0.97);
+      border-bottom: 1px solid rgba(184,28,28,0.3);
+      padding: 2rem;
+      z-index: 850;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about-inner,
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-visual { order: -1; max-width: 260px; margin: 0 auto; }
+      .about-badge { right: -0.5rem; bottom: -1rem; width: 90px; height: 90px; }
+      .about-badge .big { font-size: 1.5rem; }
+
+      footer { flex-direction: column; text-align: center; }
+      .footer-address { text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      nav { padding: 0 1rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FADE-IN ANIMATION ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* staggered children */
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .stagger.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.05s; }
+    .stagger.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.15s; }
+    .stagger.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.25s; }
+    .stagger.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.35s; }
+    .stagger.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.45s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">Don<span>'</span>s Barber Shop</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Hours &amp; Contact</a></li>
+      <li><a href="tel:8474386670" class="nav-cta">Call to Book</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+    <a href="#contact" onclick="toggleMenu()">Hours &amp; Contact</a>
+    <a href="tel:8474386670" style="color:var(--red);">☎ (847) 438-6670</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Est. Lake Zurich, IL</p>
+    <h1>Don<em>'s</em><br>Barber<br>Shop</h1>
+    <p class="hero-subtitle">Old-school craft. Neighborhood feel. Walk-ins welcome.</p>
+    <div class="hero-actions">
+      <a href="tel:8474386670" class="btn-primary">☎ Call to Book — (847) 438-6670</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-visual fade-in">
+        <div class="about-frame">
+          <div class="pole-graphic">
+            <div class="pole-cap top"></div>
+            <div class="pole-body">
+              <div class="pole-stripe"></div>
+            </div>
+            <div class="pole-cap bottom"></div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <span class="big">4.7</span>
+          <span class="small">★ Google Reviews</span>
+        </div>
+      </div>
+
+      <div class="about-text fade-in">
+        <p class="section-label">About the Shop</p>
+        <h2 class="section-title">A Real Barbershop<br><em style="color:var(--tan);font-style:italic;">on Main Street</em></h2>
+        <div class="divider"><span class="divider-icon">✂</span></div>
+        <p>Don's Barber Shop has been a fixture on <strong>54 E Main Street in Lake Zurich</strong> for years — the kind of place where you sit down in a classic chair, leave the noise behind for a few minutes, and walk out looking sharp.</p>
+        <p>We're a small, friendly shop run by a tight-knit team. <strong>Terry</strong> and <strong>Linda</strong> bring years of experience to every cut, and our regulars keep coming back because we take the time to get it exactly right — every single time.</p>
+        <p>No franchise. No fuss. Just good barbering at a fair price.</p>
+        <div class="staff-list">
+          <span class="staff-tag">✂ Terry</span>
+          <span class="staff-tag">✂ Linda</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-header fade-in">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Services</h2>
+        <div class="divider"><span class="divider-icon">✦</span></div>
+      </div>
+
+      <div class="services-grid stagger">
+        <div class="service-card">
+          <div class="service-icon">✂</div>
+          <div class="service-name">Men's Haircut</div>
+          <div class="service-desc">Classic or contemporary — cut and styled the way you want it. We take our time and get it right.</div>
+          <span class="service-price">Starting at $19</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪒</div>
+          <div class="service-name">Beard Trim</div>
+          <div class="service-desc">Precision shaping and trimming for any beard style. Clean lines, clean edges.</div>
+          <span class="service-price">[Ask for pricing]</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💈</div>
+          <div class="service-name">Hot Towel Shave</div>
+          <div class="service-desc">The full traditional experience. Hot towel prep, straight edge work, and a clean finish.</div>
+          <span class="service-price">[Ask for pricing]</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">◉</div>
+          <div class="service-name">Head Shave</div>
+          <div class="service-desc">Clean, close, and smooth. A classic head shave done with care and a steady hand.</div>
+          <span class="service-price">[Ask for pricing]</span>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:2.5rem;" class="fade-in">
+        <a href="tel:8474386670" class="btn-primary">Call for Full Pricing — (847) 438-6670</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-header fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="rating-line">4.7 Stars · 34+ Google Reviews</p>
+        <p class="section-label" style="margin-top:1.5rem;">What Customers Say</p>
+        <h2 class="section-title">The Word<br>on the Street</h2>
+        <div class="divider"><span class="divider-icon">✦</span></div>
+      </div>
+
+      <div class="reviews-grid stagger">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-quote">"</div>
+          <p class="review-text">Nice to sit in an old barber chair and forget the everyday thoughts for a bit. Thanks for the cut — always feel lighter.</p>
+          <div class="review-author">Rob H. — Google Review</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-quote">"</div>
+          <p class="review-text">Since my hair is fairly sparse, I only trust Terry to give me the best professional appearance. Their prices are right in line and the experience they bring really shows.</p>
+          <div class="review-author">Verified Customer — BestProsInTown</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-quote">"</div>
+          <p class="review-text">It's been a while since I've been in a barber shop instead of a stylist or Great Clips. I'm glad I took my wife's suggestion. Very nice cut with a friendly atmosphere.</p>
+          <div class="review-author">Verified Customer — Google Review</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-quote">"</div>
+          <p class="review-text">My son has been going there for several years. They trim his beard absolutely perfectly.</p>
+          <div class="review-author">Lisa F. — Google Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+
+      <div class="fade-in">
+        <p class="section-label">When We're Open</p>
+        <h2 class="section-title">Hours</h2>
+        <div class="divider" style="margin-left:0;max-width:200px;"><span class="divider-icon">✦</span></div>
+
+        <table class="hours-table">
+          <tbody>
+            <tr class="closed"><td>Monday</td><td class="closed">Closed</td></tr>
+            <tr><td>Tuesday</td><td>8:15 AM – 5:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>8:15 AM – 5:00 PM</td></tr>
+            <tr><td>Thursday</td><td>8:15 AM – 5:00 PM</td></tr>
+            <tr><td>Friday</td><td>8:15 AM – 5:00 PM</td></tr>
+            <tr><td>Saturday</td><td>7:30 AM – 2:00 PM</td></tr>
+            <tr class="closed"><td>Sunday</td><td class="closed">Closed</td></tr>
+          </tbody>
+        </table>
+
+        <p class="cash-note">💵 Cash only — no cards accepted</p>
+
+        <div class="map-embed" style="margin-top:2.5rem;">
+          <iframe
+            src="https://maps.google.com/maps?q=54+E+Main+St,+Lake+Zurich,+IL+60047&output=embed"
+            allowfullscreen
+            loading="lazy"
+            title="Don's Barber Shop location map"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Contact</h2>
+        <div class="divider" style="margin-left:0;max-width:200px;"><span class="divider-icon">✦</span></div>
+
+        <div class="contact-info">
+          <div class="contact-row">
+            <div class="contact-icon">📍</div>
+            <div class="contact-detail">
+              <div class="label">Address</div>
+              <div class="value">54 E Main St<br>Lake Zurich, IL 60047</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">☎</div>
+            <div class="contact-detail">
+              <div class="label">Phone</div>
+              <div class="value"><a href="tel:8474386670">(847) 438-6670</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🚗</div>
+            <div class="contact-detail">
+              <div class="label">Parking</div>
+              <div class="value">Parking lot on site</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🚶</div>
+            <div class="contact-detail">
+              <div class="label">Appointments</div>
+              <div class="value">Walk-ins welcome — call ahead to check wait time</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem;">
+          <a href="tel:8474386670" class="btn-primary" style="display:block;text-align:center;">☎ Call Now — (847) 438-6670</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Don<span>'</span>s Barber Shop</div>
+    <div class="footer-copy">© 2025 Don's Barber Shop · Lake Zurich, IL</div>
+    <div class="footer-address">54 E Main St · Lake Zurich, IL 60047<br><a href="tel:8474386670" style="color:rgba(245,237,224,0.35);text-decoration:none;">(847) 438-6670</a></div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu() {
+      const m = document.getElementById('mobileMenu');
+      m.classList.toggle('open');
+    }
+
+    // Close mobile menu on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('mobileMenu').classList.remove('open');
+    });
+
+    // Fade-in on scroll (IntersectionObserver)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in, .stagger').forEach(el => observer.observe(el));
+
+    // Highlight today's hours row
+    const days = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+    const today = days[new Date().getDay()];
+    document.querySelectorAll('.hours-table tr').forEach(row => {
+      const cell = row.querySelector('td');
+      if (cell && cell.textContent.trim().toLowerCase() === today.charAt(0).toUpperCase() + today.slice(1)) {
+        row.classList.add('today-row');
+      }
+    });
+  </script>
+</body>
+</html>
